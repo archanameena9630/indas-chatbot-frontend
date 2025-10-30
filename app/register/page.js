@@ -1,6 +1,3 @@
- 
-
-
 "use client";
 import { useState } from "react";
 import axios from "axios";
@@ -15,8 +12,8 @@ export default function RegisterPage() {
     companyName: "",
   });
 
-  const [message, setMessage] = useState(""); // ✅ Success/Error message
-  const [isSuccess, setIsSuccess] = useState(false); // ✅ Color ke liye flag
+  const [message, setMessage] = useState("");  
+  const [isSuccess, setIsSuccess] = useState(false);  
   const router = useRouter();
 
   const handleChange = (e) => {
@@ -26,7 +23,6 @@ export default function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // ✅ Email validation: must include "@" and "gmail"
     const emailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
     if (!emailPattern.test(form.email)) {
       setMessage("❌ Please enter a valid Gmail address (e.g., example@gmail.com).");
@@ -34,7 +30,6 @@ export default function RegisterPage() {
       return;
     }
 
-    // ✅ Contact number validation: exactly 10 digits only
     const phonePattern = /^[0-9]{10}$/;
     if (!phonePattern.test(form.contactNumber)) {
       setMessage("❌ Contact number must be exactly 10 digits (only numbers allowed).");
@@ -49,8 +44,8 @@ export default function RegisterPage() {
       setIsSuccess(true);
 
       setTimeout(() => {
-        router.push("/"); // login page par le jao
-      }, 2000); // 2 seconds baad redirect
+        router.push("/");  
+      }, 2000); 
       
     } catch (err) {
       console.error(err.response?.data || err);
@@ -66,7 +61,6 @@ export default function RegisterPage() {
           Register to Indas Printing
         </h2>
 
-        {/* ✅ Message box */}
         {message && (
           <div
             className={`text-center mb-4 p-2 rounded-lg font-medium ${
@@ -131,7 +125,6 @@ export default function RegisterPage() {
             Register
           </button>
         </form>
-
         <p className="text-sm text-center mt-4 text-gray-600">
           Already have an account?{" "}
           <a href="/" className="text-[#00796B] font-semibold hover:underline">
